@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raj Patel | GenAI & ML Engineer</title>
+    <meta name="description" content="Portfolio of Raj Patel, AI/ML Engineer specializing in Contextual AI, RAG, Agentic Systems, and scalable pipelines.">
+    
+    <!-- Premium Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons (Modern & Thin) -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <!-- Devicon Icons -->
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <div class="noise-overlay"></div>
+    
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">Raj<span>.</span></a>
+            <div class="nav-menu">
+                <ul class="nav-links">
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#skills" class="nav-link">Expertise</a></li>
+                    <li><a href="#experience" class="nav-link">Experience</a></li>
+                    <li><a href="#projects" class="nav-link">Work</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+                <div class="theme-toggle-wrapper">
+                    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Dark Mode">
+                        <i class="ph ph-sun sun-icon"></i>
+                        <i class="ph ph-moon moon-icon"></i>
+                    </button>
+                    <div class="hamburger">
+                        <i class="ph ph-list"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <!-- Hero Section -->
+        <section id="hero" class="hero section center-hero">
+            <div class="hero-bg-blobs">
+                <div class="blob blob-1"></div>
+                <div class="blob blob-2"></div>
+            </div>
+            <div class="hero-content reveal">
+                <div class="status-badge glass-badge">
+                    <span class="pulse-dot"></span> Open for AI & Data Roles
+                </div>
+                <h1 class="name animate-gradient">
+                    Engineering <br>Intelligent Systems.
+                </h1>
+                <h2 class="role">Raj Patel • AI/ML & GenAI Specialist</h2>
+                <p class="summary centered-summary">
+                    I build robust Agentic workflows, high-performance RAG pipelines, and scalable APIs for forward-thinking products. Designing the future of enterprise AI.
+                </p>
+                <div class="hero-cta center-cta">
+                    <a href="#projects" class="btn btn-primary glass-btn">Explore Work <i class="ph ph-arrow-right"></i></a>
+                    <a href="https://github.com/Rajpatel2510" target="_blank" class="btn btn-icon" aria-label="GitHub"><i class="devicon-github-original"></i></a>
+                    <a href="https://www.linkedin.com/in/rajpatel2510/" target="_blank" class="btn btn-icon" aria-label="LinkedIn"><i class="devicon-linkedin-plain colored"></i></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bento Grid Approach for About & Skills -->
+        <section id="skills" class="bento-section section">
+            <div class="section-heading reveal">
+                <h2>Capabilities<span>.</span></h2>
+                <p>Architecting the modern AI stack from orchestration to deployment.</p>
+            </div>
+            
+            <div class="bento-grid">
+                <!-- About Card -->
+                <div class="bento-card bento-wide reveal">
+                    <div class="card-icon"><i class="ph ph-brain"></i></div>
+                    <h3>The Architect</h3>
+                    <p class="text-sm">I bridge the gap between open-source LLMs and enterprise retrieval pipelines. I have successfully built RAG Q&A systems and multi-agent workflows that significantly improve accuracy and speed using advanced NLP techniques.</p>
+                    <div class="tag-group mt-auto">
+                        <span class="tag">Problem Solver</span>
+                        <span class="tag">System Design</span>
+                        <span class="tag">Ethical AI</span>
+                    </div>
+                </div>
+
+                <!-- LLM & Agents -->
+                <div class="bento-card bento-square reveal" style="transition-delay: 0.1s;">
+                    <div class="card-icon"><i class="ph ph-robot"></i></div>
+                    <h3>Agentic AI & LLMs</h3>
+                    <div class="tag-group column">
+                        <span class="tag tech-tag"><img src="https://raw.githubusercontent.com/langchain-ai/langchain/master/docs/static/img/langchain_logo.png" width="16" alt="LangGraph"> LangGraph</span>
+                        <span class="tag tech-tag"><img src="https://raw.githubusercontent.com/langchain-ai/langchain/master/docs/static/img/langchain_logo.png" width="16" alt="LangChain"> LangChain</span>
+                        <span class="tag tech-tag"><i class="ph ph-terminal-window"></i> Prompt Engineering</span>
+                        <span class="tag tech-tag"><i class="ph ph-cpu"></i> Ollama / Local LLMs</span>
+                        <span class="tag tech-tag"><i class="ph ph-binoculars"></i> LangSmith</span>
+                    </div>
+                </div>
+
+                <!-- Backend & APIs -->
+                <div class="bento-card bento-square reveal" style="transition-delay: 0.2s;">
+                    <div class="card-icon"><i class="ph ph-hard-drives"></i></div>
+                    <h3>Backend & Data</h3>
+                    <div class="tag-group column">
+                        <span class="tag tech-tag"><i class="devicon-fastapi-plain colored"></i> FastAPI</span>
+                        <span class="tag tech-tag"><i class="devicon-python-plain colored"></i> Python & <i class="devicon-postgresql-plain colored"></i> SQL</span>
+                        <span class="tag tech-tag"><i class="ph ph-database"></i> Vector Databases (Chroma/FAISS)</span>
+                        <span class="tag tech-tag"><i class="devicon-pandas-original colored"></i> Pandas</span>
+                    </div>
+                </div>
+
+                 <!-- ML / Frameworks -->
+                 <div class="bento-card bento-square reveal">
+                    <div class="card-icon"><i class="ph ph-graph"></i></div>
+                    <h3>Machine Learning</h3>
+                    <div class="tag-group column">
+                        <span class="tag tech-tag"><i class="devicon-tensorflow-original colored"></i> TensorFlow</span>
+                        <span class="tag tech-tag"><i class="devicon-scikitlearn-plain colored"></i> Scikit-Learn</span>
+                        <span class="tag tech-tag"><i class="ph ph-brain"></i> Neural Networks</span>
+                        <span class="tag tech-tag"><i class="devicon-streamlit-plain colored"></i> Streamlit</span>
+                    </div>
+                </div>
+
+                <!-- Education -->
+                <div class="bento-card bento-wide reveal" style="transition-delay: 0.1s;">
+                    <div class="card-icon"><i class="ph ph-graduation-cap"></i></div>
+                    <h3>Academic Foundation</h3>
+                    <div class="edu-timeline">
+                        <div class="edu-item">
+                            <span class="timeline-date">2024 - 2026</span>
+                            <h4>M.Sc. in Computer Applications & IT</h4>
+                            <p>K S School of Business Management and IT</p>
+                        </div>
+                        <div class="edu-item">
+                            <span class="timeline-date">2021 - 2024</span>
+                            <h4>B.Sc. in Computer Applications & IT</h4>
+                            <p>First Class honors.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience -->
+        <section id="experience" class="exp-section section">
+            <div class="section-heading reveal">
+                <h2>Experience<span>.</span></h2>
+            </div>
+            
+            <div class="exp-timeline">
+                
+                <div class="exp-card bento-card reveal">
+                    <div class="exp-header">
+                        <div class="exp-title">
+                            <h3>AI / ML Developer</h3>
+                            <span class="company">Softqube Technologies</span>
+                        </div>
+                        <span class="duration">Recent • Ahmedabad</span>
+                    </div>
+                    <p class="exp-desc">
+                        Spearheading generative AI capabilities, including building highly specific Agentic Systems. I developed scalable API architectures to serve language models and integrated complex contextual RAG pipelines tailored to specific industry verticals (e.g., Dental Care).
+                    </p>
+                </div>
+                
+                <div class="exp-card bento-card reveal">
+                    <div class="exp-header">
+                        <div class="exp-title">
+                            <h3>AI/ML Engineer Intern</h3>
+                            <span class="company">ASTUTE INFO SOLUTION</span>
+                        </div>
+                        <span class="duration">May 2025 – Present • Ahmedabad</span>
+                    </div>
+                    <p class="exp-desc">
+                        Engaged in cutting-edge GenAI architecture, working on Retrieval-Augmented Generation (RAG) models, creating embeddings, and deploying vector databases. Bridged open-source large language models with retrieval pipelines using Ollama to build practical functioning systems. Explored prompt engineering mechanisms for highly tailored content output.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects -->
+        <section id="projects" class="projects-section section">
+             <div class="section-heading reveal">
+                <h2>Featured Work<span>.</span></h2>
+            </div>
+
+            <div class="projects-grid">
+                
+                <!-- Project 1 (New) -->
+                <div class="project-bento bento-card reveal">
+                    <div class="project-img-placeholder gradient-1">
+                        <i class="ph ph-git-merge"></i>
+                    </div>
+                    <div class="project-info">
+                        <h3>Multi-Agent Research Assistant</h3>
+                        <p>A completely autonomous research system using <strong>LangGraph</strong> to orchestrate multiple LLM agents (Researcher, Critic, Synthesizer). Integrated with <strong>LangSmith</strong> for precise observability of agent traces.</p>
+                        <div class="tag-group">
+                            <span class="tag">LangGraph</span>
+                            <span class="tag">AI Agents</span>
+                            <span class="tag">LangSmith</span>
+                        </div>
+                        <a href="#" class="project-link" aria-label="View Project"><i class="ph ph-arrow-up-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Project 2 (New) -->
+                <div class="project-bento bento-card reveal" style="transition-delay: 0.1s;">
+                    <div class="project-img-placeholder gradient-2">
+                        <i class="ph ph-rocket-launch"></i>
+                    </div>
+                    <div class="project-info">
+                        <h3>High-Performance RAG API</h3>
+                        <p>An enterprise-grade, asynchronous API crafted with <strong>FastAPI</strong> serving a sophisticated Retrieval-Augmented Generation pipeline. Supports parallel document ingestion and semantic reranking.</p>
+                        <div class="tag-group">
+                            <span class="tag">FastAPI</span>
+                            <span class="tag">RAG</span>
+                            <span class="tag">Vector DB</span>
+                            <span class="tag">Python</span>
+                        </div>
+                        <a href="#" class="project-link" aria-label="View Project"><i class="ph ph-arrow-up-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-bento bento-card reveal">
+                    <div class="project-img-placeholder gradient-3">
+                        <i class="ph ph-file-pdf"></i>
+                    </div>
+                    <div class="project-info">
+                        <h3>Conversational PDF Hub</h3>
+                        <p>A semantic search application allowing interactive queries against extensive custom PDF documents. Deployed dynamic chunking strategies and embedded context for highly human-like responses.</p>
+                        <div class="tag-group">
+                            <span class="tag">LLM</span>
+                            <span class="tag">NLP</span>
+                            <span class="tag">Semantic Search</span>
+                        </div>
+                        <a href="#" class="project-link" aria-label="View Project"><i class="ph ph-arrow-up-right"></i></a>
+                    </div>
+                </div>
+
+                 <!-- Project 4 -->
+                 <div class="project-bento bento-card reveal" style="transition-delay: 0.1s;">
+                    <div class="project-img-placeholder gradient-4">
+                        <i class="ph ph-heartbeat"></i>
+                    </div>
+                    <div class="project-info">
+                        <h3>Predictive Health Neural Net</h3>
+                        <p>Engineered an Artificial Neural Network model using TensorFlow predicting disease risks. Formulated modular data pipelines to ensure generalizability across multi-variate medical datasets.</p>
+                        <div class="tag-group">
+                            <span class="tag">TensorFlow</span>
+                            <span class="tag">Keras</span>
+                            <span class="tag">Data Pipeline</span>
+                        </div>
+                        <a href="#" class="project-link" aria-label="View Project"><i class="ph ph-arrow-up-right"></i></a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact-section section">
+            <div class="bento-card contact-bento reveal">
+                <div class="contact-grid">
+                    <div class="contact-text">
+                        <h2>Let's build the future<span>.</span></h2>
+                        <p>Looking to collaborate on Agentic architectures, LLM pipelines, or have an open role? My inbox is always open.</p>
+                        
+                        <div class="contact-methods">
+                            <a href="mailto:patelraj36900@gmail.com" class="c-method group">
+                                <span class="icon-wrap"><i class="ph ph-envelope-simple"></i></span>
+                                <div>
+                                    <span class="label">Email</span>
+                                    <span class="value">patelraj36900@gmail.com</span>
+                                </div>
+                            </a>
+                            <a href="tel:+917990801974" class="c-method group">
+                                <span class="icon-wrap"><i class="ph ph-phone"></i></span>
+                                <div>
+                                    <span class="label">Phone</span>
+                                    <span class="value">+91-7990801974</span>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="certifications-box">
+                        <h3><i class="ph ph-seal-check"></i> Certifications</h3>
+                        <ul class="cert-list">
+                            <li><span>Foundation of Artificial Intelligence</span></li>
+                            <li><span>Generative AI Certificate by Amazon</span></li>
+                            <li><span>Building and Evaluation RAG Model</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 Raj Patel. Designed with intention.</p>
+    </footer>
+
+</body>
+</html>
