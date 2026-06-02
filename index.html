@@ -3,313 +3,585 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Raj Patel | GenAI & ML Engineer</title>
-    <meta name="description" content="Portfolio of Raj Patel, AI/ML Engineer specializing in Contextual AI, RAG, Agentic Systems, and scalable pipelines.">
-    
-    <!-- Premium Fonts -->
+    <title>Raj Patel | AI Engineer Portfolio</title>
+    <meta name="description" content="Portfolio of Raj Patel, an AI/ML and Generative AI engineer building RAG systems, LLM apps, backend APIs, and applied machine learning projects.">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-    
-    <!-- Phosphor Icons (Modern & Thin) -->
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
-    
-    <!-- Devicon Icons -->
-    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
-    
-    <!-- Custom CSS -->
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+
     <link rel="stylesheet" href="styles.css">
     <script src="script.js" defer></script>
 </head>
 <body>
-    <div class="noise-overlay"></div>
-    
-    <!-- Navigation -->
-    <nav class="navbar" id="navbar">
-        <div class="nav-container">
-            <a href="#" class="logo">Raj<span>.</span></a>
+    <div class="page-grain" aria-hidden="true"></div>
+    <div class="ambient ambient-one" aria-hidden="true"></div>
+    <div class="ambient ambient-two" aria-hidden="true"></div>
+
+    <div class="site-shell">
+        <nav class="navbar" id="navbar">
+            <a href="#hero" class="logo" aria-label="Raj Patel home">
+                <span class="logo-bars" aria-hidden="true">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </span>
+                <span>Raj Patel</span>
+            </a>
+
             <div class="nav-menu">
-                <ul class="nav-links">
+                <ul class="nav-links" id="nav-links">
                     <li><a href="#about" class="nav-link">About</a></li>
-                    <li><a href="#skills" class="nav-link">Expertise</a></li>
+                    <li><a href="#skills" class="nav-link">Capabilities</a></li>
                     <li><a href="#experience" class="nav-link">Experience</a></li>
                     <li><a href="#projects" class="nav-link">Work</a></li>
                     <li><a href="#contact" class="nav-link">Contact</a></li>
                 </ul>
-                <div class="theme-toggle-wrapper">
-                    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Dark Mode">
-                        <i class="ph ph-sun sun-icon"></i>
-                        <i class="ph ph-moon moon-icon"></i>
-                    </button>
-                    <div class="hamburger">
-                        <i class="ph ph-list"></i>
-                    </div>
-                </div>
+
+                <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle theme">
+                    <i class="ph ph-sun sun-icon" aria-hidden="true"></i>
+                    <i class="ph ph-moon moon-icon" aria-hidden="true"></i>
+                </button>
+
+                <button class="hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+                    <i class="ph ph-list" aria-hidden="true"></i>
+                </button>
             </div>
-        </div>
-    </nav>
+        </nav>
 
-    <main class="container">
-        <!-- Hero Section -->
-        <section id="hero" class="hero section center-hero">
-            <div class="hero-bg-blobs">
-                <div class="blob blob-1"></div>
-                <div class="blob blob-2"></div>
-            </div>
-            <div class="hero-content reveal">
-                <div class="status-badge glass-badge">
-                    <span class="pulse-dot"></span> Open for AI & Data Roles
-                </div>
-                <h1 class="name animate-gradient">
-                    Engineering <br>Intelligent Systems.
-                </h1>
-                <h2 class="role">Raj Patel • AI/ML & GenAI Specialist</h2>
-                <p class="summary centered-summary">
-                    I build robust Agentic workflows, high-performance RAG pipelines, and scalable APIs for forward-thinking products. Designing the future of enterprise AI.
-                </p>
-                <div class="hero-cta center-cta">
-                    <a href="#projects" class="btn btn-primary glass-btn">Explore Work <i class="ph ph-arrow-right"></i></a>
-                    <a href="https://github.com/Rajpatel2510" target="_blank" class="btn btn-icon" aria-label="GitHub"><i class="devicon-github-original"></i></a>
-                    <a href="https://www.linkedin.com/in/rajpatel2510/" target="_blank" class="btn btn-icon" aria-label="LinkedIn"><i class="devicon-linkedin-plain colored"></i></a>
-                </div>
-            </div>
-        </section>
+        <main>
+            <section id="hero" class="hero-section">
+                <div class="hero-copy reveal">
+                    <p class="eyebrow">AI/ML Engineer | GenAI Systems | Backend APIs</p>
 
-        <!-- Bento Grid Approach for About & Skills -->
-        <section id="skills" class="bento-section section">
-            <div class="section-heading reveal">
-                <h2>Capabilities<span>.</span></h2>
-                <p>Architecting the modern AI stack from orchestration to deployment.</p>
-            </div>
-            
-            <div class="bento-grid">
-                <!-- About Card -->
-                <div class="bento-card bento-wide reveal">
-                    <div class="card-icon"><i class="ph ph-brain"></i></div>
-                    <h3>The Architect</h3>
-                    <p class="text-sm">I bridge the gap between open-source LLMs and enterprise retrieval pipelines. I have successfully built RAG Q&A systems and multi-agent workflows that significantly improve accuracy and speed using advanced NLP techniques.</p>
-                    <div class="tag-group mt-auto">
-                        <span class="tag">Problem Solver</span>
-                        <span class="tag">System Design</span>
-                        <span class="tag">Ethical AI</span>
+                    <div class="hero-title-wrap">
+                        <h1 class="hero-title">
+                            <span>Raj</span>
+                            <span>Patel</span>
+                        </h1>
+                        <div class="hero-stamp">RAG / Agents / APIs</div>
+                    </div>
+
+                    <h2 class="hero-subtitle">Grounded GenAI systems, shipped with backend discipline.</h2>
+                    <p class="hero-summary">
+                        I build RAG apps, agent workflows, ML prototypes, and FastAPI backends for real product use.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a href="#projects" class="btn btn-primary">
+                            Explore Work
+                            <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+                        </a>
+                        <a href="mailto:patelraj36900@gmail.com" class="btn btn-secondary">Hire / Contact Me</a>
+                        <a href="https://github.com/Rajpatel2510" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="GitHub profile">
+                            <i class="ph ph-github-logo" aria-hidden="true"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/in/rajpatel2510/" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="LinkedIn profile">
+                            <i class="ph ph-linkedin-logo" aria-hidden="true"></i>
+                        </a>
+                    </div>
+
+                    <div class="hero-facts">
+                        <div>
+                            <span>Builds</span>
+                            <strong>Context-aware AI products</strong>
+                        </div>
+                        <div>
+                            <span>Quality</span>
+                            <strong>Evaluated, reliable outputs</strong>
+                        </div>
+                        <div>
+                            <span>Location</span>
+                            <strong>Ahmedabad, India</strong>
+                        </div>
                     </div>
                 </div>
 
-                <!-- LLM & Agents -->
-                <div class="bento-card bento-square reveal" style="transition-delay: 0.1s;">
-                    <div class="card-icon"><i class="ph ph-robot"></i></div>
-                    <h3>Agentic AI & LLMs</h3>
-                    <div class="tag-group column">
-                        <span class="tag tech-tag"><img src="https://raw.githubusercontent.com/langchain-ai/langchain/master/docs/static/img/langchain_logo.png" width="16" alt="LangGraph"> LangGraph</span>
-                        <span class="tag tech-tag"><img src="https://raw.githubusercontent.com/langchain-ai/langchain/master/docs/static/img/langchain_logo.png" width="16" alt="LangChain"> LangChain</span>
-                        <span class="tag tech-tag"><i class="ph ph-terminal-window"></i> Prompt Engineering</span>
-                        <span class="tag tech-tag"><i class="ph ph-cpu"></i> Ollama / Local LLMs</span>
-                        <span class="tag tech-tag"><i class="ph ph-binoculars"></i> LangSmith</span>
+                <aside class="hero-visual reveal" style="transition-delay: 0.12s;" aria-label="Live AI engineering system monitor">
+                    <div class="hero-panel system-monitor" data-ai-monitor>
+                        <!-- Semantic flow layer: retrieval enters the model core, then a grounded response exits. -->
+                        <svg class="monitor-flow monitor-reveal" viewBox="0 0 560 460" aria-hidden="true" style="color: var(--flow-line);">
+                            <path id="flow-input" class="flow-path" d="M160 170 C215 170 215 140 204 154"></path>
+                            <path id="flow-output" class="flow-path" d="M356 154 C345 140 345 170 400 170"></path>
+                            <circle class="flow-dot flow-dot-input" r="2.5">
+                                <animateMotion dur="1.8s" repeatCount="indefinite">
+                                    <mpath href="#flow-input"></mpath>
+                                </animateMotion>
+                            </circle>
+                            <circle class="flow-dot flow-dot-output" r="2.5">
+                                <animateMotion dur="1.8s" repeatCount="indefinite">
+                                    <mpath href="#flow-output"></mpath>
+                                </animateMotion>
+                            </circle>
+                        </svg>
+
+                        <section class="monitor-zone monitor-zone-input" aria-label="Vector store retrieval">
+                            <div class="monitor-chip monitor-chip-in monitor-reveal" data-monitor-step="zone-chip">
+                                <svg viewBox="0 0 10 10" aria-hidden="true">
+                                    <polygon points="5 0.8 8.7 2.9 8.7 7.1 5 9.2 1.3 7.1 1.3 2.9"></polygon>
+                                </svg>
+                                <span>Vector Store</span>
+                            </div>
+
+                            <div class="chunk-list" data-chunk-list>
+                                <div class="chunk-row is-active monitor-reveal">
+                                    <span class="chunk-id">chunk_042</span>
+                                    <b class="score-high">0.94</b>
+                                </div>
+                                <div class="chunk-row monitor-reveal">
+                                    <span class="chunk-id">chunk_017</span>
+                                    <b class="score-mid">0.81</b>
+                                </div>
+                                <div class="chunk-row monitor-reveal">
+                                    <span class="chunk-id">chunk_089</span>
+                                    <b class="score-mid">0.73</b>
+                                </div>
+                                <div class="chunk-row monitor-reveal">
+                                    <span class="chunk-id">chunk_003</span>
+                                    <b class="score-mid">0.61</b>
+                                </div>
+                                <div class="chunk-row monitor-reveal">
+                                    <span class="chunk-id">chunk_055</span>
+                                    <b class="score-low">0.48</b>
+                                </div>
+                            </div>
+
+                            <p class="chunk-stat monitor-reveal">5 chunks &middot; top-k=3</p>
+                        </section>
+
+                        <section class="monitor-zone monitor-zone-core" aria-label="Model core and throughput">
+                            <div class="rp-stage">
+                                <svg class="thinking-ring monitor-reveal" viewBox="0 0 200 200" aria-hidden="true">
+                                    <circle cx="100" cy="100" r="92"></circle>
+                                    <circle class="ring-inner" cx="100" cy="100" r="76"></circle>
+                                </svg>
+
+                                <div class="rp-monitor-card monitor-reveal">
+                                    <span>RP</span>
+                                    <small>AI SYSTEMS</small>
+                                </div>
+                            </div>
+
+                            <canvas class="sparkline no-transition monitor-reveal" width="130" height="44" data-sparkline aria-label="Token throughput sparkline"></canvas>
+                            <p class="sparkline-stat monitor-reveal" data-sparkline-stat>avg 248 tok/s</p>
+
+                            <div class="processing-pill monitor-reveal">
+                                <span aria-hidden="true"></span>
+                                processing
+                            </div>
+                        </section>
+
+                        <section class="monitor-zone monitor-zone-output" aria-label="Output stream and evaluation">
+                            <div class="monitor-chip monitor-chip-out monitor-reveal">
+                                <span aria-hidden="true">◎</span>
+                                <span>Output Stream</span>
+                            </div>
+
+                            <div class="output-card monitor-reveal">
+                                <p class="output-label">PRODUCTION LOOP</p>
+                                <p class="streaming-row no-transition">
+                                    <span class="monitor-stream" data-monitor-stream data-stream-text="Retrieve &rarr; reason &rarr; respond"></span>
+                                    <span class="monitor-cursor" data-monitor-cursor aria-hidden="true"></span>
+                                </p>
+
+                                <div class="output-tags" data-output-tags aria-label="AI delivery layers">
+                                    <span>RAG</span>
+                                    <span>AGENTS</span>
+                                    <span>API</span>
+                                </div>
+
+                                <p class="output-label output-label-progress">GROUNDED + TRACEABLE</p>
+                                <div class="progress-track" aria-label="Evaluation progress">
+                                    <i data-progress-fill></i>
+                                </div>
+                            </div>
+
+                            <div class="eval-row monitor-reveal">
+                                <span class="eval-ready">✓ Eval Ready</span>
+                                <span>F1: 0.91</span>
+                            </div>
+                        </section>
                     </div>
+                </aside>
+            </section>
+
+            <section class="manifesto-section">
+                <div class="manifesto-panel reveal">
+                    <p class="eyebrow">How I Think</p>
+                    <h2>AI should answer with context, behave predictably, and fit real workflows.</h2>
+                    <p>
+                        I focus on retrieval quality, evaluation, and clean APIs so prototypes can become maintainable products.
+                    </p>
+                </div>
+            </section>
+
+            <section id="about" class="section-block about-section">
+                <div class="section-heading reveal">
+                    <span class="section-kicker">About</span>
+                    <h2>Applied AI builder with a product-minded engineering style.</h2>
+                    <p>
+                        I work across the full path from problem framing and experimentation to backend implementation and deployment-ready architecture.
+                    </p>
                 </div>
 
-                <!-- Backend & APIs -->
-                <div class="bento-card bento-square reveal" style="transition-delay: 0.2s;">
-                    <div class="card-icon"><i class="ph ph-hard-drives"></i></div>
-                    <h3>Backend & Data</h3>
-                    <div class="tag-group column">
-                        <span class="tag tech-tag"><i class="devicon-fastapi-plain colored"></i> FastAPI</span>
-                        <span class="tag tech-tag"><i class="devicon-python-plain colored"></i> Python & <i class="devicon-postgresql-plain colored"></i> SQL</span>
-                        <span class="tag tech-tag"><i class="ph ph-database"></i> Vector Databases (Chroma/FAISS)</span>
-                        <span class="tag tech-tag"><i class="devicon-pandas-original colored"></i> Pandas</span>
-                    </div>
+                <div class="about-layout">
+                    <article class="surface-card story-card reveal">
+                        <div class="card-icon"><i class="ph ph-user-focus" aria-hidden="true"></i></div>
+                        <h3>My sweet spot</h3>
+                        <p>
+                            I focus on practical AI implementation: understanding the business problem, selecting the right retrieval and model strategy, building reliable backend flows, and shaping responses that people can trust.
+                        </p>
+                        <p>
+                            My work spans generative AI, machine learning, semantic search, API development, and deployment-oriented engineering. I enjoy solving ambiguous problems and turning them into clean, maintainable systems.
+                        </p>
+                    </article>
+
+                    <article class="surface-card reveal" style="transition-delay: 0.08s;">
+                        <div class="card-icon"><i class="ph ph-target" aria-hidden="true"></i></div>
+                        <h3>What I bring to teams</h3>
+                        <ul class="check-list">
+                            <li>End-to-end ownership from experiments to usable features.</li>
+                            <li>Strong RAG, vector search, and LLM orchestration fundamentals.</li>
+                            <li>Backend engineering mindset with Python, FastAPI, and data tooling.</li>
+                            <li>Clear communication and a bias toward production quality.</li>
+                        </ul>
+                    </article>
+                </div>
+            </section>
+
+            <section id="skills" class="section-block skills-section">
+                <div class="section-heading reveal">
+                    <span class="section-kicker">Capabilities</span>
+                    <h2>Tools and systems I use to ship practical AI.</h2>
+                    <p>
+                        A balanced stack across LLM orchestration, retrieval, backend APIs, applied ML, and data automation.
+                    </p>
                 </div>
 
-                 <!-- ML / Frameworks -->
-                 <div class="bento-card bento-square reveal">
-                    <div class="card-icon"><i class="ph ph-graph"></i></div>
-                    <h3>Machine Learning</h3>
-                    <div class="tag-group column">
-                        <span class="tag tech-tag"><i class="devicon-tensorflow-original colored"></i> TensorFlow</span>
-                        <span class="tag tech-tag"><i class="devicon-scikitlearn-plain colored"></i> Scikit-Learn</span>
-                        <span class="tag tech-tag"><i class="ph ph-brain"></i> Neural Networks</span>
-                        <span class="tag tech-tag"><i class="devicon-streamlit-plain colored"></i> Streamlit</span>
-                    </div>
+                <div class="capability-grid">
+                    <article class="surface-card reveal">
+                        <div class="card-icon"><i class="ph ph-robot" aria-hidden="true"></i></div>
+                        <h3>LLMs and Agents</h3>
+                        <div class="tag-list">
+                            <span><i class="ph ph-share-network" aria-hidden="true"></i>LangGraph</span>
+                            <span><i class="ph ph-link" aria-hidden="true"></i>LangChain</span>
+                            <span><i class="ph ph-terminal-window" aria-hidden="true"></i>Prompt Engineering</span>
+                            <span><i class="ph ph-cpu" aria-hidden="true"></i>Ollama / Local LLMs</span>
+                            <span><i class="ph ph-binoculars" aria-hidden="true"></i>LangSmith</span>
+                        </div>
+                    </article>
+
+                    <article class="surface-card reveal" style="transition-delay: 0.06s;">
+                        <div class="card-icon"><i class="ph ph-database" aria-hidden="true"></i></div>
+                        <h3>Retrieval Systems</h3>
+                        <div class="tag-list">
+                            <span><i class="ph ph-hard-drives" aria-hidden="true"></i>Vector Databases</span>
+                            <span><i class="ph ph-file-text" aria-hidden="true"></i>Document Ingestion</span>
+                            <span><i class="ph ph-scissors" aria-hidden="true"></i>Chunking Strategy</span>
+                            <span><i class="ph ph-magnifying-glass" aria-hidden="true"></i>Semantic Search</span>
+                        </div>
+                    </article>
+
+                    <article class="surface-card reveal" style="transition-delay: 0.12s;">
+                        <div class="card-icon"><i class="ph ph-plugs-connected" aria-hidden="true"></i></div>
+                        <h3>Backend and APIs</h3>
+                        <div class="tag-list">
+                            <span><i class="devicon-python-plain colored" aria-hidden="true"></i>Python</span>
+                            <span><i class="devicon-fastapi-plain colored" aria-hidden="true"></i>FastAPI</span>
+                            <span><i class="ph ph-database" aria-hidden="true"></i>SQL</span>
+                            <span><i class="ph ph-cloud" aria-hidden="true"></i>Deployment Architecture</span>
+                        </div>
+                    </article>
+
+                    <article class="surface-card reveal">
+                        <div class="card-icon"><i class="ph ph-graph" aria-hidden="true"></i></div>
+                        <h3>Machine Learning</h3>
+                        <div class="tag-list">
+                            <span><i class="devicon-tensorflow-original colored" aria-hidden="true"></i>TensorFlow</span>
+                            <span><i class="devicon-scikitlearn-plain colored" aria-hidden="true"></i>Scikit-Learn</span>
+                            <span><i class="ph ph-brain" aria-hidden="true"></i>Neural Networks</span>
+                            <span><i class="ph ph-chart-line-up" aria-hidden="true"></i>Evaluation</span>
+                        </div>
+                    </article>
+
+                    <article class="surface-card reveal" style="transition-delay: 0.06s;">
+                        <div class="card-icon"><i class="ph ph-table" aria-hidden="true"></i></div>
+                        <h3>Data and Prototypes</h3>
+                        <div class="tag-list">
+                            <span><i class="ph ph-table" aria-hidden="true"></i>Pandas</span>
+                            <span><i class="ph ph-layout" aria-hidden="true"></i>Streamlit</span>
+                            <span><i class="ph ph-flow-arrow" aria-hidden="true"></i>Workflow Automation</span>
+                            <span><i class="ph ph-books" aria-hidden="true"></i>NLP</span>
+                        </div>
+                    </article>
+
+                    <article class="surface-card reveal" style="transition-delay: 0.12s;">
+                        <div class="card-icon"><i class="ph ph-shield-check" aria-hidden="true"></i></div>
+                        <h3>Production Mindset</h3>
+                        <div class="tag-list">
+                            <span><i class="ph ph-check-circle" aria-hidden="true"></i>Reliability</span>
+                            <span><i class="ph ph-stack" aria-hidden="true"></i>Maintainability</span>
+                            <span><i class="ph ph-git-branch" aria-hidden="true"></i>Iterative Delivery</span>
+                            <span><i class="ph ph-users-three" aria-hidden="true"></i>Team Communication</span>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section id="experience" class="section-block experience-section">
+                <div class="section-heading reveal">
+                    <span class="section-kicker">Experience</span>
+                    <h2>Hands-on AI engineering across internships and industry projects.</h2>
+                    <p>
+                        Recent work focused on generative AI, RAG pipelines, agentic workflows, and backend integration.
+                    </p>
                 </div>
 
-                <!-- Education -->
-                <div class="bento-card bento-wide reveal" style="transition-delay: 0.1s;">
-                    <div class="card-icon"><i class="ph ph-graduation-cap"></i></div>
-                    <h3>Academic Foundation</h3>
-                    <div class="edu-timeline">
-                        <div class="edu-item">
-                            <span class="timeline-date">2024 - 2026</span>
-                            <h4>M.Sc. in Computer Applications & IT</h4>
+                <div class="timeline-layout">
+                    <div class="timeline-list">
+                        <article class="timeline-card surface-card reveal">
+                            <div class="timeline-date">Recent | Ahmedabad</div>
+                            <h3>AI / ML Developer</h3>
+                            <p class="company">Softqube Technologies</p>
+                            <p>
+                                Worked on production-oriented generative AI initiatives including domain-specific RAG solutions, agentic workflows, and API architectures for LLM-powered features.
+                            </p>
+                        </article>
+
+                        <article class="timeline-card surface-card reveal" style="transition-delay: 0.08s;">
+                            <div class="timeline-date">May 2025 - Present | Ahmedabad</div>
+                            <h3>AI/ML Engineer Intern</h3>
+                            <p class="company">ASTUTE INFO SOLUTION</p>
+                            <p>
+                                Built practical GenAI prototypes around retrieval-augmented generation, embeddings, vector databases, and prompt design with contextual open-source LLM workflows.
+                            </p>
+                        </article>
+                    </div>
+
+                    <aside class="education-panel surface-card reveal" style="transition-delay: 0.14s;">
+                        <div class="card-icon"><i class="ph ph-graduation-cap" aria-hidden="true"></i></div>
+                        <h3>Education</h3>
+                        <div class="education-item">
+                            <span>2024 - 2026</span>
+                            <strong>M.Sc. in Computer Applications and IT</strong>
                             <p>K S School of Business Management and IT</p>
                         </div>
-                        <div class="edu-item">
-                            <span class="timeline-date">2021 - 2024</span>
-                            <h4>B.Sc. in Computer Applications & IT</h4>
-                            <p>First Class honors.</p>
+                        <div class="education-item">
+                            <span>2021 - 2024</span>
+                            <strong>B.Sc. in Computer Applications and IT</strong>
+                            <p>Graduated with first class honors.</p>
                         </div>
-                    </div>
+                    </aside>
                 </div>
-            </div>
-        </section>
+            </section>
 
-        <!-- Experience -->
-        <section id="experience" class="exp-section section">
-            <div class="section-heading reveal">
-                <h2>Experience<span>.</span></h2>
-            </div>
-            
-            <div class="exp-timeline">
-                
-                <div class="exp-card bento-card reveal">
-                    <div class="exp-header">
-                        <div class="exp-title">
-                            <h3>AI / ML Developer</h3>
-                            <span class="company">Softqube Technologies</span>
-                        </div>
-                        <span class="duration">Recent • Ahmedabad</span>
-                    </div>
-                    <p class="exp-desc">
-                        Spearheading generative AI capabilities, including building highly specific Agentic Systems. I developed scalable API architectures to serve language models and integrated complex contextual RAG pipelines tailored to specific industry verticals (e.g., Dental Care).
+            <section id="projects" class="section-block projects-section">
+                <div class="section-heading reveal">
+                    <span class="section-kicker">Featured Work</span>
+                    <h2>Selected AI projects with clear product value.</h2>
+                    <p>
+                        Projects that show my range across agent systems, retrieval, search, analytics, and ML modeling.
                     </p>
                 </div>
-                
-                <div class="exp-card bento-card reveal">
-                    <div class="exp-header">
-                        <div class="exp-title">
-                            <h3>AI/ML Engineer Intern</h3>
-                            <span class="company">ASTUTE INFO SOLUTION</span>
+
+                <div class="project-showcase">
+                    <article class="project-card project-card-feature project-accent-one reveal">
+                        <div class="project-card-top">
+                            <span class="project-number">01</span>
+                            <a href="https://github.com/Rajpatel2510" target="_blank" rel="noopener noreferrer" aria-label="View Multi-Agent Research Assistant">
+                                <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+                            </a>
                         </div>
-                        <span class="duration">May 2025 – Present • Ahmedabad</span>
-                    </div>
-                    <p class="exp-desc">
-                        Engaged in cutting-edge GenAI architecture, working on Retrieval-Augmented Generation (RAG) models, creating embeddings, and deploying vector databases. Bridged open-source large language models with retrieval pipelines using Ollama to build practical functioning systems. Explored prompt engineering mechanisms for highly tailored content output.
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Projects -->
-        <section id="projects" class="projects-section section">
-             <div class="section-heading reveal">
-                <h2>Featured Work<span>.</span></h2>
-            </div>
-
-            <div class="projects-grid">
-                
-                <!-- Project 1 (New) -->
-                <div class="project-bento bento-card reveal">
-                    <div class="project-img-placeholder gradient-1">
-                        <i class="ph ph-git-merge"></i>
-                    </div>
-                    <div class="project-info">
+                        <div class="project-card-visual" aria-hidden="true">
+                            <i class="ph ph-git-merge"></i>
+                            <span>Agent Graph</span>
+                        </div>
                         <h3>Multi-Agent Research Assistant</h3>
-                        <p>A completely autonomous research system using <strong>LangGraph</strong> to orchestrate multiple LLM agents (Researcher, Critic, Synthesizer). Integrated with <strong>LangSmith</strong> for precise observability of agent traces.</p>
-                        <div class="tag-group">
-                            <span class="tag">LangGraph</span>
-                            <span class="tag">AI Agents</span>
-                            <span class="tag">LangSmith</span>
+                        <p>LangGraph workflow where specialized agents research, critique, and synthesize answers with better traceability.</p>
+                        <div class="mini-tags">
+                            <span>LangGraph</span>
+                            <span>AI Agents</span>
+                            <span>LangSmith</span>
                         </div>
-                        <a href="#" class="project-link" aria-label="View Project"><i class="ph ph-arrow-up-right"></i></a>
-                    </div>
-                </div>
+                    </article>
 
-                <!-- Project 2 (New) -->
-                <div class="project-bento bento-card reveal" style="transition-delay: 0.1s;">
-                    <div class="project-img-placeholder gradient-2">
-                        <i class="ph ph-rocket-launch"></i>
-                    </div>
-                    <div class="project-info">
+                    <article class="project-card project-card-feature project-accent-two reveal" style="transition-delay: 0.06s;">
+                        <div class="project-card-top">
+                            <span class="project-number">02</span>
+                            <a href="https://github.com/Rajpatel2510" target="_blank" rel="noopener noreferrer" aria-label="View High-Performance RAG API">
+                                <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                        <div class="project-card-visual" aria-hidden="true">
+                            <i class="ph ph-rocket-launch"></i>
+                            <span>RAG API</span>
+                        </div>
                         <h3>High-Performance RAG API</h3>
-                        <p>An enterprise-grade, asynchronous API crafted with <strong>FastAPI</strong> serving a sophisticated Retrieval-Augmented Generation pipeline. Supports parallel document ingestion and semantic reranking.</p>
-                        <div class="tag-group">
-                            <span class="tag">FastAPI</span>
-                            <span class="tag">RAG</span>
-                            <span class="tag">Vector DB</span>
-                            <span class="tag">Python</span>
+                        <p>FastAPI backend for document ingestion, embeddings, vector retrieval, and grounded answer generation.</p>
+                        <div class="mini-tags">
+                            <span>FastAPI</span>
+                            <span>RAG</span>
+                            <span>Vector DB</span>
+                            <span>Python</span>
                         </div>
-                        <a href="#" class="project-link" aria-label="View Project"><i class="ph ph-arrow-up-right"></i></a>
-                    </div>
-                </div>
+                    </article>
 
-                <!-- Project 3 -->
-                <div class="project-bento bento-card reveal">
-                    <div class="project-img-placeholder gradient-3">
-                        <i class="ph ph-file-pdf"></i>
-                    </div>
-                    <div class="project-info">
+                    <article class="project-card project-accent-three reveal">
+                        <div class="project-card-top">
+                            <span class="project-number">03</span>
+                            <a href="https://github.com/Rajpatel2510" target="_blank" rel="noopener noreferrer" aria-label="View Conversational PDF Hub">
+                                <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                        <div class="project-card-visual" aria-hidden="true">
+                            <i class="ph ph-file-pdf"></i>
+                            <span>PDF Hub</span>
+                        </div>
                         <h3>Conversational PDF Hub</h3>
-                        <p>A semantic search application allowing interactive queries against extensive custom PDF documents. Deployed dynamic chunking strategies and embedded context for highly human-like responses.</p>
-                        <div class="tag-group">
-                            <span class="tag">LLM</span>
-                            <span class="tag">NLP</span>
-                            <span class="tag">Semantic Search</span>
+                        <p>Ask questions across PDF collections with chunking, embeddings, and contextual retrieval.</p>
+                        <div class="mini-tags">
+                            <span>LLM</span>
+                            <span>NLP</span>
+                            <span>Search</span>
                         </div>
-                        <a href="#" class="project-link" aria-label="View Project"><i class="ph ph-arrow-up-right"></i></a>
-                    </div>
-                </div>
+                    </article>
 
-                 <!-- Project 4 -->
-                 <div class="project-bento bento-card reveal" style="transition-delay: 0.1s;">
-                    <div class="project-img-placeholder gradient-4">
-                        <i class="ph ph-heartbeat"></i>
-                    </div>
-                    <div class="project-info">
+                    <article class="project-card project-accent-four reveal" style="transition-delay: 0.04s;">
+                        <div class="project-card-top">
+                            <span class="project-number">04</span>
+                            <a href="https://github.com/Rajpatel2510" target="_blank" rel="noopener noreferrer" aria-label="View Predictive Health Neural Net">
+                                <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                        <div class="project-card-visual" aria-hidden="true">
+                            <i class="ph ph-heartbeat"></i>
+                            <span>Health ML</span>
+                        </div>
                         <h3>Predictive Health Neural Net</h3>
-                        <p>Engineered an Artificial Neural Network model using TensorFlow predicting disease risks. Formulated modular data pipelines to ensure generalizability across multi-variate medical datasets.</p>
-                        <div class="tag-group">
-                            <span class="tag">TensorFlow</span>
-                            <span class="tag">Keras</span>
-                            <span class="tag">Data Pipeline</span>
+                        <p>TensorFlow model for structured health-risk prediction with clean preprocessing and evaluation.</p>
+                        <div class="mini-tags">
+                            <span>TensorFlow</span>
+                            <span>Keras</span>
+                            <span>ML</span>
                         </div>
-                        <a href="#" class="project-link" aria-label="View Project"><i class="ph ph-arrow-up-right"></i></a>
-                    </div>
+                    </article>
+
+                    <article class="project-card project-accent-five reveal" style="transition-delay: 0.08s;">
+                        <div class="project-card-top">
+                            <span class="project-number">05</span>
+                            <a href="https://github.com/Rajpatel2510" target="_blank" rel="noopener noreferrer" aria-label="View Domain-Specific Knowledge Assistant">
+                                <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                        <div class="project-card-visual" aria-hidden="true">
+                            <i class="ph ph-buildings"></i>
+                            <span>Domain AI</span>
+                        </div>
+                        <h3>Domain Knowledge Assistant</h3>
+                        <p>Context-aware assistant combining domain documents, prompt design, and retrieval logic.</p>
+                        <div class="mini-tags">
+                            <span>Domain AI</span>
+                            <span>Prompting</span>
+                            <span>RAG</span>
+                        </div>
+                    </article>
+
+                    <article class="project-card project-accent-six reveal" style="transition-delay: 0.12s;">
+                        <div class="project-card-top">
+                            <span class="project-number">06</span>
+                            <a href="https://github.com/Rajpatel2510" target="_blank" rel="noopener noreferrer" aria-label="View Analytics and Automation Toolkit">
+                                <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                        <div class="project-card-visual" aria-hidden="true">
+                            <i class="ph ph-chart-line-up"></i>
+                            <span>Automation</span>
+                        </div>
+                        <h3>Analytics Automation Toolkit</h3>
+                        <p>Python workflows for cleaning datasets, generating insights, and speeding up reporting.</p>
+                        <div class="mini-tags">
+                            <span>Python</span>
+                            <span>Pandas</span>
+                            <span>Automation</span>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="section-block proof-section">
+                <div class="section-heading reveal">
+                    <span class="section-kicker">Why Teams Hire Me</span>
+                    <h2>Practical, fast-moving, and team-friendly.</h2>
                 </div>
 
-            </div>
-        </section>
+                <div class="proof-grid">
+                    <article class="surface-card reveal">
+                        <div class="card-icon"><i class="ph ph-lightning" aria-hidden="true"></i></div>
+                        <h3>Fast Learner</h3>
+                        <p>I learn tools quickly and apply them to real use cases instead of stopping at experimentation.</p>
+                    </article>
 
-        <!-- Contact Section -->
-        <section id="contact" class="contact-section section">
-            <div class="bento-card contact-bento reveal">
-                <div class="contact-grid">
-                    <div class="contact-text">
-                        <h2>Let's build the future<span>.</span></h2>
-                        <p>Looking to collaborate on Agentic architectures, LLM pipelines, or have an open role? My inbox is always open.</p>
-                        
-                        <div class="contact-methods">
-                            <a href="mailto:patelraj36900@gmail.com" class="c-method group">
-                                <span class="icon-wrap"><i class="ph ph-envelope-simple"></i></span>
+                    <article class="surface-card reveal" style="transition-delay: 0.08s;">
+                        <div class="card-icon"><i class="ph ph-stack" aria-hidden="true"></i></div>
+                        <h3>Cross-Functional</h3>
+                        <p>I can work across model logic, retrieval strategy, data handling, and application APIs in one workflow.</p>
+                    </article>
+
+                    <article class="surface-card reveal" style="transition-delay: 0.16s;">
+                        <div class="card-icon"><i class="ph ph-handshake" aria-hidden="true"></i></div>
+                        <h3>Collaborative</h3>
+                        <p>I value readable systems, clear communication, and AI solutions that teams can maintain over time.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section id="contact" class="contact-section">
+                <div class="contact-panel reveal">
+                    <div class="contact-copy">
+                        <p class="eyebrow">Contact</p>
+                        <h2>Let's build useful AI products.</h2>
+                        <p>
+                            If you are hiring for AI engineering, machine learning, or backend-focused GenAI roles, I would be glad to connect and discuss how I can contribute.
+                        </p>
+
+                        <div class="contact-actions">
+                            <a href="mailto:patelraj36900@gmail.com" class="contact-method">
+                                <span><i class="ph ph-envelope-simple" aria-hidden="true"></i></span>
                                 <div>
-                                    <span class="label">Email</span>
-                                    <span class="value">patelraj36900@gmail.com</span>
+                                    <small>Email</small>
+                                    <strong>patelraj36900@gmail.com</strong>
                                 </div>
                             </a>
-                            <a href="tel:+917990801974" class="c-method group">
-                                <span class="icon-wrap"><i class="ph ph-phone"></i></span>
+
+                            <a href="tel:+917990801974" class="contact-method">
+                                <span><i class="ph ph-phone" aria-hidden="true"></i></span>
                                 <div>
-                                    <span class="label">Phone</span>
-                                    <span class="value">+91-7990801974</span>
+                                    <small>Phone</small>
+                                    <strong>+91-7990801974</strong>
                                 </div>
                             </a>
                         </div>
                     </div>
 
-                    <div class="certifications-box">
-                        <h3><i class="ph ph-seal-check"></i> Certifications</h3>
-                        <ul class="cert-list">
-                            <li><span>Foundation of Artificial Intelligence</span></li>
-                            <li><span>Generative AI Certificate by Amazon</span></li>
-                            <li><span>Building and Evaluation RAG Model</span></li>
+                    <aside class="certification-card">
+                        <h3><i class="ph ph-seal-check" aria-hidden="true"></i> Certifications and Learning</h3>
+                        <ul class="check-list">
+                            <li>Foundation of Artificial Intelligence</li>
+                            <li>Generative AI Certificate by Amazon</li>
+                            <li>Building and Evaluating RAG Models</li>
+                            <li>Continuous self-learning in LLM tooling, retrieval, and deployment practices</li>
                         </ul>
-                    </div>
+                    </aside>
                 </div>
-            </div>
-        </section>
-    </main>
+            </section>
+        </main>
 
-    <footer class="footer">
-        <p>&copy; 2026 Raj Patel. Designed with intention.</p>
-    </footer>
-
+        <footer class="footer">
+            <p>&copy; 2026 Raj Patel. Built to communicate real engineering value.</p>
+        </footer>
+    </div>
 </body>
 </html>
