@@ -5,24 +5,17 @@ document.addEventListener("DOMContentLoaded", () => {
     const hamburger = document.querySelector(".hamburger");
     const navLinks = document.querySelector(".nav-links");
     const hamburgerIcon = hamburger?.querySelector("i");
-    const systemThemeQuery = window.matchMedia("(prefers-color-scheme: dark)");
     const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-    const getSystemTheme = () => systemThemeQuery.matches ? "dark" : "light";
 
     const applyTheme = (theme) => {
         htmlElement.setAttribute("data-theme", theme);
         document.dispatchEvent(new CustomEvent("portfolio-theme-change"));
     };
 
-    applyTheme(getSystemTheme());
-
-    systemThemeQuery.addEventListener("change", () => {
-        applyTheme(getSystemTheme());
-    });
+    applyTheme("light");
 
     themeToggleBtn?.addEventListener("click", () => {
-        const currentTheme = htmlElement.getAttribute("data-theme") || "dark";
+        const currentTheme = htmlElement.getAttribute("data-theme") || "light";
         const nextTheme = currentTheme === "dark" ? "light" : "dark";
 
         applyTheme(nextTheme);
@@ -90,6 +83,348 @@ document.addEventListener("DOMContentLoaded", () => {
 
             card.style.setProperty("--mx", `${x}%`);
             card.style.setProperty("--my", `${y}%`);
+        });
+    });
+
+    const drawRoundedRect = (context, x, y, width, height, radius) => {
+        context.beginPath();
+        context.moveTo(x + radius, y);
+        context.lineTo(x + width - radius, y);
+        context.quadraticCurveTo(x + width, y, x + width, y + radius);
+        context.lineTo(x + width, y + height - radius);
+        context.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+        context.lineTo(x + radius, y + height);
+        context.quadraticCurveTo(x, y + height, x, y + height - radius);
+        context.lineTo(x, y + radius);
+        context.quadraticCurveTo(x, y, x + radius, y);
+        context.closePath();
+    };
+
+    document.querySelectorAll("[data-command-center]").forEach((panel) => {
+        const reducedMotion = reducedMotionQuery.matches;
+        const topKRange = panel.querySelector("[data-topk-range]");
+        const topKLabel = panel.querySelector("[data-topk-label]");
+        const chunkRows = Array.from(panel.querySelectorAll(".cc-chunk-row"));
+        const progressFill = panel.querySelector("[data-command-progress]");
+        const tokenRate = panel.querySelector("[data-token-rate]");
+        const clock = panel.querySelector("[data-cc-clock]");
+        const pipeline = Array.from(panel.querySelectorAll("[data-pipeline] span"));
+        const modelNodes = Array.from(panel.querySelectorAll(".cc-model-node"));
+        const corePulse = panel.querySelector("[data-core-pulse]");
+
+        const getPanelColor = (name) => getComputedStyle(panel).getPropertyValue(name).trim();
+
+        const updateClock = () => {
+            if (!clock) return;
+            clock.textContent = new Intl.DateTimeFormat("en-US", {
+                hour: "2-digit",
+                minute: "2-digit",
+                second: "2-digit",
+                hour12: false
+            }).format(new Date());
+        };
+
+        const updateChunkBars = (topK) => {
+            topKLabel && (topKLabel.textContent = `top-k=${topK}`);
+
+            chunkRows.forEach((row, index) => {
+                const score = Number(row.dataset.score || 0);
+                const fill = row.querySelector("em");
+                const scoreClass = score >= 0.85 ? "score-high" : score >= 0.6 ? "score-mid" : "score-low";
+
+                row.classList.toggle("is-selected", index < topK);
+                row.classList.remove("score-high", "score-mid", "score-low");
+                row.classList.add(scoreClass);
+
+                if (fill) {
+                    fill.style.width = `${Math.round(score * 100)}%`;
+                }
+            });
+        };
+
+        chunkRows.forEach((row) => {
+            row.addEventListener("click", () => {
+                const nextTopK = Number(row.dataset.index || 1);
+                if (topKRange) topKRange.value = String(nextTopK);
+                updateChunkBars(nextTopK);
+            });
+        });
+
+        topKRange?.addEventListener("input", () => {
+            updateChunkBars(Number(topKRange.value));
+        });
+
+        updateChunkBars(Number(topKRange?.value || 3));
+
+        panel.querySelectorAll(".cc-embedding-stat em").forEach((bar) => {
+            requestAnimationFrame(() => {
+                bar.style.width = "88%";
+            });
+        });
+
+        panel.querySelectorAll("[data-toggle-tags] button").forEach((button) => {
+            button.addEventListener("click", () => {
+                button.classList.toggle("is-on");
+            });
+        });
+
+        const animateProgress = (value = 91) => {
+            if (!progressFill) return;
+            progressFill.style.width = "0%";
+            requestAnimationFrame(() => {
+                progressFill.style.transition = "width 0.7s ease";
+                progressFill.style.width = `${value}%`;
+            });
+        };
+
+        animateProgress();
+
+        const histogram = panel.querySelector("[data-histogram]");
+        const drawHistogram = (progress = 1) => {
+            if (!histogram) return;
+            const context = histogram.getContext("2d");
+            const scores = chunkRows.map((row) => Number(row.dataset.score || 0));
+            const width = histogram.width;
+            const height = histogram.height;
+            const gap = 8;
+            const barWidth = (width - gap * (scores.length + 1)) / scores.length;
+
+            context.clearRect(0, 0, width, height);
+
+            scores.forEach((score, index) => {
+                const x = gap + index * (barWidth + gap);
+                const barHeight = Math.max(5, score * (height - 12) * progress);
+                const y = height - barHeight - 4;
+                context.fillStyle = score >= 0.85 ? getPanelColor("--cc-green") : score >= 0.6 ? getPanelColor("--cc-amber") : getPanelColor("--cc-subtle");
+                drawRoundedRect(context, x, y, barWidth, barHeight, 5);
+                context.fill();
+            });
+        };
+
+        if (histogram) {
+            if (reducedMotion) {
+                drawHistogram(1);
+            } else {
+                const start = performance.now();
+                const animateHistogram = (now) => {
+                    const progress = Math.min(1, (now - start) / 700);
+                    drawHistogram(progress);
+                    if (progress < 1) requestAnimationFrame(animateHistogram);
+                };
+                requestAnimationFrame(animateHistogram);
+            }
+        }
+
+        const orbitCanvas = panel.querySelector("[data-orbit-canvas]");
+        const orbitContext = orbitCanvas?.getContext("2d");
+        const orbitModels = [
+            { angle: 270, color: "#4285f4" }, // Gemini
+            { angle: 315, color: "#10a37f" }, // OpenAI
+            { angle: 0,   color: "#cc785c" }, // Claude
+            { angle: 45,  color: "#e59b12" }, // Hugging Face
+            { angle: 90,  color: "#2a2a2a" }, // Ollama
+            { angle: 135, color: "#13c2c2" }, // LangChain
+            { angle: 180, color: "#7c3aed" }, // MCP
+            { angle: 225, color: "#00a3b0" }  // Perplexity
+        ];
+        let orbitPulseUntil = 0;
+        let orbitFrame = null;
+
+        const drawOrbit = (now = performance.now()) => {
+            if (!orbitCanvas || !orbitContext) return;
+
+            const center = orbitCanvas.width / 2;
+            const radius = Math.round(orbitCanvas.width * 0.37);
+            const pulse = now < orbitPulseUntil ? 1 : 0;
+
+            orbitContext.clearRect(0, 0, orbitCanvas.width, orbitCanvas.height);
+
+            // Subtle pulsing central glow
+            const glowSize = pulse ? 68 : 62;
+            const glow = orbitContext.createRadialGradient(center, center, 10, center, center, glowSize);
+            glow.addColorStop(0, "rgba(29, 158, 117, 0.14)");
+            glow.addColorStop(0.58, "rgba(29, 158, 117, 0.05)");
+            glow.addColorStop(1, "rgba(29, 158, 117, 0)");
+            orbitContext.fillStyle = glow;
+            orbitContext.beginPath();
+            orbitContext.arc(center, center, glowSize, 0, Math.PI * 2);
+            orbitContext.fill();
+
+            // Concentric radar background rings
+            orbitContext.setLineDash([3, 6]);
+            orbitContext.strokeStyle = "rgba(29, 158, 117, 0.09)";
+            orbitContext.lineWidth = 0.8;
+            
+            // Inner grid ring
+            orbitContext.beginPath();
+            orbitContext.arc(center, center, radius * 0.45, 0, Math.PI * 2);
+            orbitContext.stroke();
+
+            // Mid grid ring
+            orbitContext.beginPath();
+            orbitContext.arc(center, center, radius * 0.72, 0, Math.PI * 2);
+            orbitContext.stroke();
+
+            // Main outer orbit ring
+            orbitContext.setLineDash([6, 8]);
+            orbitContext.strokeStyle = pulse ? "rgba(29, 158, 117, 0.3)" : "rgba(29, 158, 117, 0.16)";
+            orbitContext.lineWidth = 1.0;
+            orbitContext.beginPath();
+            orbitContext.arc(center, center, radius, 0, Math.PI * 2);
+            orbitContext.stroke();
+            orbitContext.setLineDash([]);
+
+            // Draw spokes with fading linear gradients
+            orbitModels.forEach((model) => {
+                const angle = (model.angle * Math.PI) / 180;
+                const x = center + Math.cos(angle) * radius;
+                const y = center + Math.sin(angle) * radius;
+
+                const spokeGrad = orbitContext.createLinearGradient(center, center, x, y);
+                spokeGrad.addColorStop(0, "rgba(29, 158, 117, 0)");
+                spokeGrad.addColorStop(0.48, "rgba(29, 158, 117, 0.06)");
+                spokeGrad.addColorStop(1, pulse ? model.color : "rgba(29, 158, 117, 0.28)");
+
+                orbitContext.strokeStyle = spokeGrad;
+                orbitContext.lineWidth = pulse ? 1.6 : 0.95;
+                orbitContext.beginPath();
+                orbitContext.moveTo(center, center);
+                orbitContext.lineTo(x, y);
+                orbitContext.stroke();
+            });
+
+            if (!reducedMotion && now < orbitPulseUntil) {
+                orbitFrame = requestAnimationFrame(drawOrbit);
+            } else {
+                orbitFrame = null;
+            }
+        };
+
+        drawOrbit();
+
+        const pulseNodes = (nodes = modelNodes) => {
+            orbitPulseUntil = performance.now() + 520;
+            if (!orbitFrame) {
+                orbitFrame = requestAnimationFrame(drawOrbit);
+            }
+            nodes.forEach((node) => {
+                node.classList.add("is-core-pulse");
+                window.setTimeout(() => node.classList.remove("is-core-pulse"), 540);
+            });
+        };
+
+        corePulse?.addEventListener("click", () => pulseNodes());
+
+        modelNodes.forEach((node) => {
+            node.addEventListener("click", () => {
+                node.classList.add("is-pulsing");
+                window.setTimeout(() => node.classList.remove("is-pulsing"), 520);
+                pulseNodes([node]);
+
+                if (progressFill) {
+                    progressFill.style.width = "30%";
+                    window.setTimeout(() => {
+                        progressFill.style.width = "91%";
+                    }, 420);
+                }
+            });
+        });
+
+        const waveform = panel.querySelector("[data-waveform]");
+        const waveformContext = waveform?.getContext("2d");
+        let wavePhase = 0;
+
+        const drawWaveform = () => {
+            if (!waveform || !waveformContext) return;
+            waveformContext.clearRect(0, 0, waveform.width, waveform.height);
+            waveformContext.beginPath();
+
+            for (let x = 0; x < waveform.width; x += 1) {
+                const y = 22 + Math.sin((x + wavePhase) * 0.1) * 8 + Math.sin((x + wavePhase) * 0.035) * 4;
+                if (x === 0) {
+                    waveformContext.moveTo(x, y);
+                } else {
+                    waveformContext.lineTo(x, y);
+                }
+            }
+
+            waveformContext.strokeStyle = getPanelColor("--cc-green");
+            waveformContext.lineWidth = 1.7;
+            waveformContext.lineCap = "round";
+            waveformContext.stroke();
+
+            if (!reducedMotion) {
+                wavePhase += 0.58; // Slower wave speed (slow slow)
+                requestAnimationFrame(drawWaveform);
+            }
+        };
+
+        drawWaveform();
+
+        const lossCanvas = panel.querySelector("[data-loss-canvas]");
+        const drawLoss = () => {
+            if (!lossCanvas) return;
+            const context = lossCanvas.getContext("2d");
+            context.clearRect(0, 0, lossCanvas.width, lossCanvas.height);
+            context.beginPath();
+
+            for (let x = 0; x < lossCanvas.width; x += 1) {
+                const decay = Math.exp(-x / 55);
+                const y = 6 + decay * 26 + Math.sin(x * 0.16) * 1.5;
+                if (x === 0) {
+                    context.moveTo(x, y);
+                } else {
+                    context.lineTo(x, y);
+                }
+            }
+
+            context.strokeStyle = getPanelColor("--cc-coral");
+            context.lineWidth = 1.6;
+            context.stroke();
+        };
+
+        drawLoss();
+
+        let pipelineIndex = 0;
+        const updatePipeline = () => {
+            pipeline.forEach((step, index) => {
+                step.classList.toggle("is-active", index === pipelineIndex);
+            });
+            pipelineIndex = (pipelineIndex + 1) % pipeline.length;
+        };
+
+        const updateTokenRate = () => {
+            if (!tokenRate) return;
+            tokenRate.textContent = String(Math.round(230 + Math.random() * 50));
+        };
+
+        const updateMetrics = () => {
+            const f1 = panel.querySelector('[data-metric="f1"]');
+            const latency = panel.querySelector('[data-metric="latency"]');
+            const precision = panel.querySelector('[data-metric="precision"]');
+            const recall = panel.querySelector('[data-metric="recall"]');
+
+            f1 && (f1.textContent = (0.9 + Math.random() * 0.025).toFixed(2));
+            latency && (latency.textContent = `${Math.round(34 + Math.random() * 9)}ms`);
+            precision && (precision.textContent = `${Math.round(92 + Math.random() * 4)}%`);
+            recall && (recall.textContent = `${Math.round(87 + Math.random() * 4)}%`);
+        };
+
+        updateClock();
+        updateTokenRate();
+        updatePipeline();
+        updateMetrics();
+
+        if (!reducedMotion) {
+            window.setInterval(updateClock, 1000);
+            window.setInterval(updateTokenRate, 2600);
+            window.setInterval(updateMetrics, 2600);
+            window.setInterval(updatePipeline, 1800);
+        }
+
+        document.addEventListener("portfolio-theme-change", () => {
+            drawHistogram(1);
+            drawLoss();
         });
     });
 
